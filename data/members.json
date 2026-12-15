@@ -1,6 +1,6 @@
 {
   "_comment": "Auto area (I3). Source of truth for People member cards (grids: ra/grad/intern/postdoc/alumni). Edited by qs-kb Slack /home-member (PI publishes; students submit for PI approval) and the in-page admin publish. Rendered by js/auto-sections.js. I4: only PI-approved member info is published.",
-  "updated": "2026-10-27T02:51:47.209617+00:00",
+  "updated": "2026-12-15T15:40:02.065445+00:00",
   "members": [
     {
       "category": "ra",
@@ -109,45 +109,10 @@
     },
     {
       "category": "intern",
-      "name": "Yuri Nam",
-      "role": "URP (Summer 2026)",
-      "desc": "Chemical Engineering undergraduate intern in the Undergraduate Research Program (URP). Research: TCVD-based wafer-scale synthesis of 2D MoTe₂ for next-generation semiconductor devices.",
-      "image": "assets/people/yuri-nam.jpg"
-    },
-    {
-      "category": "intern",
-      "name": "Youngchan Lee",
-      "role": "URP (Summer 2026)",
-      "desc": "Research: MOCVD growth and characterization of 2D WS₂ layered materials for electronic applications.",
-      "image": "assets/people/youngchan-lee.jpg"
-    },
-    {
-      "category": "intern",
       "name": "Yunseo Yang",
       "role": "Undergrad Intern (Summer 2026)",
       "desc": "Undergraduate intern, joined June 2026.",
       "image": "assets/people/yunseo-yang.jpg"
-    },
-    {
-      "category": "intern",
-      "name": "Hakseung Lee",
-      "role": "URP (Summer 2026)",
-      "desc": "Undergraduate intern since June 2026. Research: MOCVD-Based Synthesis of FeSe for 2D Superconductors and Superconducting Qubit Applications",
-      "image": "assets/people/hakseung-lee.jpg"
-    },
-    {
-      "category": "intern",
-      "name": "Jihyun Kim",
-      "role": "URP (Summer 2026)",
-      "desc": "Chemical Engineering undergraduate, joined the URP program in June 2026. Research: CVD synthesis of 2D heterostructures and measurement data structuring for the self-driving laboratory",
-      "image": "assets/people/jihyun-kim.jpg"
-    },
-    {
-      "category": "intern",
-      "name": "Tae Hyun Kim",
-      "role": "URP (Summer 2026)",
-      "desc": "Chemical Engineering undergraduate. Research focuses on the CVD-based synthesis of CuCrS2 thin films and the exploration of their structural and electrical characteristics for next-generation device applications.",
-      "image": "assets/people/tae-hyun-kim.jpg"
     },
     {
       "category": "alumni",
@@ -224,62 +189,6 @@
     },
     {
       "category": "intern",
-      "name": "Yerin Lee",
-      "role": "URP (Fall 2026)",
-      "desc": "Chemical Engineering undergraduate, joined the URP program in Fall 2026. Research: machine learning-assisted prediction of optimal synthesis conditions for WS₂ by analyzing SEM.",
-      "image": "assets/people/yerin-lee.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Hyeryeon Chung",
-      "role": "URP (Fall 2026)",
-      "desc": "Chemical Engineering undergraduate, joined the URP program in Fall 2026. Research: exploring 2D chalcogenide synthesis conditions via Bayesian optimization and developing explainable models to quantify WS₂ optical metrology data (SEM, AFM, PL) for robust process optimization.",
-      "image": "assets/people/hyeryeon-chung.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Junseo Park",
-      "role": "URP (Fall 2026)",
-      "desc": "Chemical Engineering undergraduate, joined the URP program in Fall 2026. Research: CVD-based synthesis and characterization of 2D WS₂ layered materials, focusing on SEM/AFM/PL data analysis and quantitative tool development for optimal process conditions.",
-      "image": "assets/people/junseo-park.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Kyoungjun Yang",
-      "role": "URP (Fall 2026)",
-      "desc": "Undergraduate, joined the URP program in August 2026. Research: prediction of 2D material properties by combining image-based feature analysis with generative structure screening.",
-      "image": "assets/people/kyoungjun-yang.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Jung Changseop",
-      "role": "URP (Fall 2026)",
-      "desc": "Chemical Engineering undergraduate, joined the URP program in Fall 2026. Research: predicting material properties and optimal CVD synthesis conditions using machine learning to derive the best synthesis processes with a minimum number of experiments by analyzing thin-film data.",
-      "image": "assets/people/jung-changseop.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Jongmin Lee",
-      "role": "URP (Fall 2026)",
-      "desc": "Undergraduate, joined the URP program in Fall 2026. Research: high-throughput computational prediction and machine learning modeling of ternary material properties, focusing on thermodynamic stability, bandgaps, and ferroelectricity for next-generation 2D materials.",
-      "image": "assets/people/jongmin-lee.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Seungmin Yoon",
-      "role": "URP (Fall 2026)",
-      "desc": "Bio-Mechatronic Engineering undergraduate, double-majoring in Electrical & Electronic Engineering, joined the URP program in Fall 2026. Research: machine learning-based prediction of material properties in ternary systems for advanced electronic devices.",
-      "image": "assets/people/seungmin-yoon.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Gyuri Kim",
-      "role": "URP (Fall 2026)",
-      "desc": "Bio-Mechatronics Engineering undergraduate, double-majoring in Electrical and Electronic Engineering, joined the URP program in Fall 2026. Research: semiconductor process engineering, particularly device fabrication and process integration using 2D materials for next-generation electronics.",
-      "image": "assets/people/gyuri-kim.webp"
-    },
-    {
-      "category": "intern",
       "name": "HeeJae Ryu",
       "role": "Undergrad Intern (Fall 2026)",
       "desc": "Undergraduate intern since September 2026. Research: growth and characterization of 2D layered materials and van der Waals heterostructures for energy and electronic applications.",
@@ -303,6 +212,84 @@
       "category": "intern",
       "name": "Jinwon Gu",
       "role": "Undergrad Intern (Fall 2026)"
+    },
+    {
+      "category": "alumni",
+      "name": "Yuri Nam",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Youngchan Lee",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Hakseung Lee",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Jihyun Kim",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Tae Hyun Kim",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Yerin Lee",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Hyeryeon Chung",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Junseo Park",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Kyoungjun Yang",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Jung Changseop",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Jongmin Lee",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Seungmin Yoon",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Gyuri Kim",
+      "role": "Alumni (ex-URP)",
+      "nameonly": true
     }
   ]
 }

@@ -1007,6 +1007,13 @@ body.admin-on .mcard[data-alumni="1"] .mc-hire { display: none; }
 /* Name-only alumni cards (no photo): compact, centered tile */
 .mcard-nameonly { display: flex; flex-direction: column; justify-content: center; min-height: 92px; align-self: start; }
 .mcard-nameonly .mcard-name { margin-bottom: .25rem; }
+.alumni-urp { grid-column: 1 / -1; padding: .6rem 0 .2rem; font-size: .9rem; line-height: 1.9; color: var(--ink2); }
+.alumni-urp-label { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-right: .7rem; }
+.alumni-urp .mcard.mcard-urp { display: inline-block; white-space: nowrap; border: 0; padding: 0; margin: 0; background: none; box-shadow: none; min-height: 0; border-radius: 0; transform: none; }
+.alumni-urp .mcard.mcard-urp:hover { box-shadow: none; transform: none; }
+.alumni-urp .mcard-urp .mcard-name { display: inline; font-size: .9rem; font-weight: 500; margin: 0; color: var(--ink2); }
+.alumni-urp .mcard-urp .mcard-role, .alumni-urp .mcard-urp .mcard-btns { display: none; }
+.alumni-urp .mcard-urp:not(:last-child)::after { content: "\00a0\00b7\00a0"; color: var(--ink3); }
 
 /* ---------- Publications ---------- */
 .rep-section { background: var(--bg2); padding: var(--s4) var(--s4); border-bottom: 1px solid var(--border); }

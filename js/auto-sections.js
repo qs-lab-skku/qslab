@@ -194,8 +194,27 @@
       /* remove existing member cards (keep "We Are Hiring"); match by structure,
          not data-adm-type — content.json strips admin attrs on publish. */
       g.querySelectorAll('.mcard:not(.mcard-hiring)').forEach(function (el) { el.remove(); });
+      g.querySelectorAll('.alumni-urp').forEach(function (el) { el.remove(); });
       var frag = document.createDocumentFragment();
-      byCat[c].forEach(function (m) { frag.appendChild(buildMember(m)); });
+      var urp = [];
+      byCat[c].forEach(function (m) {
+        if (c === 'alumni' && /\bURP\b/.test(m.role || '')) { urp.push(m); return; }
+        frag.appendChild(buildMember(m));
+      });
+      if (urp.length) {
+        /* former URP students: names only, one line (still .mcard so admin serialize keeps them) */
+        var line = document.createElement('div');
+        line.className = 'alumni-urp';
+        var lb = document.createElement('span');
+        lb.className = 'alumni-urp-label'; lb.textContent = 'Former URP students';
+        line.appendChild(lb);
+        urp.forEach(function (m) {
+          var el = buildMember(m);
+          el.classList.add('mcard-urp');
+          line.appendChild(el);
+        });
+        frag.appendChild(line);
+      }
       g.appendChild(frag);
       g.setAttribute('data-auto-rendered', '1');
     });
