@@ -1,7 +1,12 @@
 {
   "_comment": "Auto area (I3). Shared by Slack /home-news and in-page admin publish. Rendered by js/auto-sections.js.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "date": "2026-12-16",
+      "title": "Our MOCVD review selected for the Nanoscale 2026 Emerging Investigators collection",
+      "body": "Our review “Metal-organic chemical vapour deposition of van der Waals 2D chalcogenides and heterostructures: a review” (Nanoscale, 2025) has been selected for the Royal Society of Chemistry’s Nanoscale 2026 Emerging Investigators collection, which highlights work by early-career researchers."
+    },
     {
       "date": "2026-12-15",
       "title": "Congratulations to Wonchan Lee and Myeongjin Jung — off to SK hynix",
@@ -10,8 +15,9 @@
     {
       "date": "2026-12-14",
       "title": "Matter — reconfigurable optical anisotropy in ReS₂ published",
-      "body": "Our paper “Reconfigurable, Non-Volatile Control of Optical Anisotropy in ReS₂ via Ferroelectric Gating” is now published online in Matter (Cell Press) and will appear in the March 2027 issue. Prof. Seunguk Song is a co-first and co-corresponding author together with Dr. Mahfujur Rahaman and Prof. Deep Jariwala (University of Pennsylvania), with lab member Wonchan Lee as a coauthor. Congratulations to all collaborators!",
-      "image": "assets/news/matter-res2-2026.png"
+      "body": "Our paper “Reconfigurable, Non-Volatile Control of Optical Anisotropy in ReS₂ via Ferroelectric Gating” is now published online in Matter (Cell Press) and will appear in the March 2027 issue. Prof. Seunguk Song is a co-first and co-corresponding author together with Dr. Mahfujur Rahaman and Prof. Deep Jariwala (University of Pennsylvania), with lab member Wonchan Lee as a coauthor. Congratulations to all collaborators! DOI: 10.1016/j.matt.2026.103134. The work was also covered by several Korean news outlets (see Press).",
+      "image": "assets/news/matter-res2-2026.png",
+      "url": "https://doi.org/10.1016/j.matt.2026.103134"
     },
     {
       "date": "2026-11-23",

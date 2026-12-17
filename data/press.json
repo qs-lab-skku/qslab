@@ -1,7 +1,62 @@
 {
   "_comment": "Press coverage. Rendered by the Press page (index.html). Each item: date, group (year divider), journal, bilingual title/summary, links[{name:{ko,en}, url, lang}].",
-  "updated": "2026-10-27",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "date": "2026-12-16",
+      "group": "2026",
+      "journal": "Matter",
+      "title": {
+        "ko": "성균관대 송승욱 교수팀, 전원 꺼져도 빛의 성질을 기억하는 2차원 반도체 광소자 구현",
+        "en": "A 2D semiconductor optical device that remembers how it handles light — even with the power off"
+      },
+      "summary": {
+        "ko": "UPenn Deep Jariwala 교수팀과 공동 — 강유전체 AlScN 게이트로 ReS₂의 광학 이방성을 짧은 전기 신호로 뒤바꾸고 전원 없이 유지 (Matter, 공동 1저자·교신).",
+        "en": "With Prof. Deep Jariwala’s group at UPenn — a ferroelectric AlScN gate flips the optical anisotropy of ReS₂ with a short electrical pulse and holds it without power (Matter; co-first and co-corresponding author)."
+      },
+      "links": [
+        {
+          "name": {
+            "ko": "스마트경제",
+            "en": "Smart Economy"
+          },
+          "url": "http://www.dailysmart.co.kr/news/articleView.html?idxno=134207",
+          "lang": "ko"
+        },
+        {
+          "name": {
+            "ko": "이뉴스투데이",
+            "en": "eNews Today"
+          },
+          "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2505274",
+          "lang": "ko"
+        },
+        {
+          "name": {
+            "ko": "핀포인트뉴스",
+            "en": "Pinpoint News"
+          },
+          "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514763",
+          "lang": "ko"
+        },
+        {
+          "name": {
+            "ko": "뉴스티앤티",
+            "en": "News T&T"
+          },
+          "url": "https://www.newstnt.com/news/articleView.html?idxno=734387",
+          "lang": "ko"
+        },
+        {
+          "name": {
+            "ko": "팝콘뉴스",
+            "en": "Popcorn News"
+          },
+          "url": "http://www.popcornnews.net/news/articleView.html?idxno=144350",
+          "lang": "ko"
+        }
+      ]
+    },
     {
       "date": "2026-10-01",
       "group": "2026",
