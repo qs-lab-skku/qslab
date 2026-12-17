@@ -198,15 +198,15 @@
       var frag = document.createDocumentFragment();
       var urp = [];
       byCat[c].forEach(function (m) {
-        if (c === 'alumni' && /\bURP\b/.test(m.role || '')) { urp.push(m); return; }
+        if (c === 'alumni' && (/\bURP\b/.test(m.role || '') || (m.nameonly && /\bIntern\b/.test(m.role || '')))) { urp.push(m); return; }
         frag.appendChild(buildMember(m));
       });
       if (urp.length) {
-        /* former URP students: names only, one line (still .mcard so admin serialize keeps them) */
+        /* former undergraduate researchers (URP + name-only ex-interns): names only, one line (still .mcard so admin serialize keeps them) */
         var line = document.createElement('div');
         line.className = 'alumni-urp';
         var lb = document.createElement('span');
-        lb.className = 'alumni-urp-label'; lb.textContent = 'Former URP students';
+        lb.className = 'alumni-urp-label'; lb.textContent = 'Former undergraduate researchers';
         line.appendChild(lb);
         urp.forEach(function (m) {
           var el = buildMember(m);
