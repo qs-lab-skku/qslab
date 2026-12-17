@@ -3,11 +3,6 @@
   "updated": "2026-12-17",
   "items": [
     {
-      "date": "2026-12-16",
-      "title": "Our MOCVD review selected for the Nanoscale 2026 Emerging Investigators collection",
-      "body": "Our review “Metal-organic chemical vapour deposition of van der Waals 2D chalcogenides and heterostructures: a review” (Nanoscale, 2025) has been selected for the Royal Society of Chemistry’s Nanoscale 2026 Emerging Investigators collection, which highlights work by early-career researchers."
-    },
-    {
       "date": "2026-12-15",
       "title": "Congratulations to Wonchan Lee and Myeongjin Jung — off to SK hynix",
       "body": "Wonchan Lee has successfully defended his M.S. thesis on interface engineering of 2D-channel Hf₀.₅Zr₀.₅O₂ ferroelectric transistors, and Myeongjin Jung is completing his term as a research associate in the lab. Both will join SK hynix in January 2027. Thank you for your contributions to QS Lab — congratulations and best wishes for the next chapter!"
@@ -169,9 +164,10 @@
     {
       "date": "2026-03-19",
       "title": "Prof. Song selected as Nanoscale 2026 Emerging Investigator",
-      "body": "Prof. Seunguk Song has been selected as a Nanoscale 2026 Emerging Investigator by the Royal Society of Chemistry (RSC). Our MOCVD review is featured in the themed collection.",
+      "body": "Prof. Seunguk Song has been selected as a Nanoscale 2026 Emerging Investigator by the Royal Society of Chemistry (RSC). Our MOCVD review (Nanoscale, 2025) is featured in the themed collection.",
       "image": "assets/news/nanoscale-ei.png",
-      "image_contain": true
+      "image_contain": true,
+      "url": "https://pubs.rsc.org/nr/collection/16755/Nanoscale-2026-Emerging-Investigators"
     },
     {
       "date": "2026-03-02",
