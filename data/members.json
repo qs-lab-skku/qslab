@@ -185,7 +185,7 @@
       "category": "alumni",
       "name": "Seonwoo Yoon",
       "role": "Alumni (ex-Intern)",
-      "image": "assets/people/sungwoo-yoon.jpg"
+      "nameonly": true
     },
     {
       "category": "intern",
