@@ -102,6 +102,27 @@
   .done { text-align: center; padding: 26px 20px; background: var(--green-soft); color: var(--green-ink); border-radius: 14px; margin-top: 8px; }
   .done b { font-family: var(--display); font-size: 22px; display: block; margin-bottom: 4px; }
 
+
+  /* feedback view (released after all presentations) */
+  .fb-score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .fb-score .big { font-family: var(--display); font-size: 52px; font-weight: 600; line-height: 1; color: var(--navy); }
+  .fb-score .of { font-size: 16px; color: var(--muted); }
+  .fb-note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .fb-crit { margin: 20px 0 0; padding: 0; list-style: none; }
+  .fb-crit li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); }
+  .fb-crit .cname { font-weight: 600; font-size: 15px; }
+  .fb-crit .cval { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--navy); }
+  .fb-crit .cval small { font-family: var(--ui); font-size: 13px; font-weight: 400; color: var(--muted); }
+  .fb-track { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--navy-soft); overflow: hidden; }
+  .fb-track i { display: block; height: 100%; background: var(--navy); border-radius: 999px; }
+  .fb-h { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 0 0 10px; }
+  .fb-summary h3 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; color: var(--navy); }
+  .fb-summary h3:first-child { margin-top: 0; }
+  .fb-summary p { margin: 0 0 10px; }
+  .fb-summary ul { margin: 0 0 10px; padding-left: 20px; }
+  .fb-summary li { margin-bottom: 6px; }
+  .fb-gap { margin-top: 16px; }
+
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 15px; z-index: 10; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
   @media (prefers-reduced-motion: no-preference) { .toast { animation: rise .18s ease-out; } }
   @keyframes rise { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -156,6 +177,35 @@
     <div id="sheets"></div>
     <div class="done" id="allDone" hidden><b>All reviews sent</b>You can still reopen a review and update it until the session closes.</div>
     <div class="done" id="presenterNote" hidden><b>You are presenting today</b>No review is required from you in this session. Good luck with your talk.</div>
+  </section>
+
+  <!-- 4. feedback for presenters (opened with ?feedback=CODE after all sessions) -->
+  <section id="stepFbWho" hidden>
+    <h1>Feedback on your presentation</h1>
+    <p class="lede">Advanced Low-Dimensional Heterostructures and Electrical Devices. Sign in to see your peer scores and a summary of your classmates' comments.</p>
+    <div class="panel stack">
+      <div>
+        <label class="field" for="fbName">Your name</label>
+        <select id="fbName"></select>
+      </div>
+      <div>
+        <label class="field" for="fbPin" id="fbPinLabel">Last 4 digits of your student ID</label>
+        <input id="fbPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+        <p class="hint" id="fbPinHint">Use the same digits you entered for the peer review.</p>
+      </div>
+      <button class="btn" id="fbBtn">Show my feedback</button>
+      <div class="msg err" id="fbErr" hidden></div>
+    </div>
+  </section>
+
+  <section id="stepFb" hidden>
+    <div class="who"><span id="fbWhoLine"></span><button class="btn quiet" id="fbSignOut">Not you?</button></div>
+    <div class="panel" id="fbPick" hidden>
+      <label class="field" for="fbTopic">Preview as instructor</label>
+      <select id="fbTopic"></select>
+      <p class="hint" id="fbOpenState"></p>
+    </div>
+    <div id="fbBody"></div>
   </section>
 
 </main>
@@ -350,12 +400,125 @@ function updateProgress() {
 }
 
 /* ---------- small helpers ---------- */
-function show(id) { ["stepCode", "stepWho", "stepReview"].forEach((s) => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id) { ["stepCode", "stepWho", "stepReview", "stepFbWho", "stepFb"].forEach((s) => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 function showErr(id, text) { const el = $(id); el.textContent = text; el.hidden = false; }
 function busy(id, on, text) { const b = $(id); b.disabled = on; b.textContent = text; }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 let toastTimer;
 function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 2600); }
+
+
+/* ---------- feedback for presenters (?feedback=CODE) ---------- */
+const FB = { code: "", name: "", pin: "" };
+
+async function initFeedback(code) {
+  FB.code = String(code || "").trim().toUpperCase();
+  show("stepFbWho");
+  busy("fbBtn", true, "Loading");
+  const r = await api({ action: "feedback_roster", code: FB.code });
+  busy("fbBtn", false, "Show my feedback");
+  if (!r.ok) { $("fbBtn").disabled = true; showErr("fbErr", r.message || "This feedback link is not valid."); return; }
+  $("fbName").innerHTML = '<option value="">Select your name</option>' +
+    r.names.map((n) => `<option>${esc(n)}</option>`).join("") +
+    `<option value="${INSTRUCTOR}">Instructor (Prof. Song)</option>`;
+  if (!r.open) showErr("fbErr", "Feedback has not been released yet. Please check the course notice.");
+}
+
+async function fbSignIn() {
+  const name = $("fbName").value, pin = $("fbPin").value.trim();
+  $("fbErr").hidden = true;
+  if (!name) { showErr("fbErr", "Select your name."); return; }
+  if (name !== INSTRUCTOR && !/^\d{4}$/.test(pin)) { showErr("fbErr", "Enter exactly 4 digits."); return; }
+  busy("fbBtn", true, "Signing in");
+  const r = await api({ action: "feedback", code: FB.code, name, pin });
+  busy("fbBtn", false, "Show my feedback");
+  if (!r.ok) { showErr("fbErr", r.message || "Could not load the feedback."); return; }
+  FB.name = name; FB.pin = pin;
+  $("fbPin").value = "";
+  if (r.role === "instructor") {
+    $("fbWhoLine").textContent = "Instructor preview";
+    $("fbTopic").innerHTML = '<option value="">Select a presenter</option>' +
+      r.presenters.map((p) => `<option value="${esc(p.topic)}">${esc(p.topic)} ${esc(p.name)} (${esc(p.session)})</option>`).join("");
+    $("fbOpenState").textContent = r.open ? "Feedback is released: students can sign in and see their own page."
+                                          : "Feedback is not released yet: only you can see these pages.";
+    $("fbPick").hidden = false;
+    $("fbBody").innerHTML = "";
+  } else {
+    $("fbWhoLine").textContent = "Feedback for " + r.name;
+    $("fbPick").hidden = true;
+    renderFeedback(r);
+  }
+  show("stepFb");
+}
+
+async function fbPreview(topic) {
+  $("fbBody").innerHTML = "";
+  if (!topic) return;
+  const r = await api({ action: "feedback", code: FB.code, name: FB.name, pin: FB.pin, topic });
+  if (!r.ok) { $("fbBody").innerHTML = `<div class="msg err">${esc(r.message || "Could not load the feedback.")}</div>`; return; }
+  renderFeedback(r);
+}
+
+function renderFeedback(r) {
+  const crit = (r.criteria || []).map((c, j) => {
+    const v = Number(r.critMeans[j]);
+    const ok = isFinite(v) && r.n > 0;
+    return `<li><span class="cname">${esc(c)}</span><span class="cval">${ok ? v.toFixed(2) : "-"} <small>/ 5</small></span>` +
+      `<span class="fb-track"><i style="width:${ok ? Math.max(0, Math.min(100, v / 5 * 100)).toFixed(1) : 0}%"></i></span></li>`;
+  }).join("");
+  const total = r.n > 0 && r.trimmed !== "" && r.trimmed != null ? Number(r.trimmed).toFixed(1) : "-";
+  const note = r.n > 0
+    ? `Mean of ${r.n} peer reviews` + (r.dropped ? `, with the ${r.dropped / 2} highest and ${r.dropped / 2} lowest totals left out.` : ".")
+    : "No peer reviews were recorded.";
+  $("fbBody").innerHTML = `
+    <div class="panel fb-gap">
+      <div class="topic">${esc(r.topic)}, ${esc(r.session.id)} ${esc(r.session.date)}</div>
+      <div class="pname">${esc(r.name)}</div>
+      <div class="ptitle">${esc(r.title)}</div>
+    </div>
+    <div class="panel fb-gap">
+      <h2 class="fb-h">Peer score</h2>
+      <div class="fb-score"><span class="big">${total}</span><span class="of">/ 100</span></div>
+      <p class="fb-note">${esc(note)} The instructor's score is not shown here.</p>
+      <ul class="fb-crit">${crit}</ul>
+    </div>
+    <div class="panel fb-gap">
+      <h2 class="fb-h">Summary of peer comments</h2>
+      <div class="fb-summary">${summaryHtml(r.summary)}</div>
+      <p class="fb-note">Compiled from your classmates' comments. Individual comments and reviewer names are not shown.</p>
+    </div>`;
+  window.scrollTo(0, 0);
+}
+
+/* Plain text from the sheet: "## " starts a heading, "- " a bullet, a blank line ends a paragraph. */
+function summaryHtml(text) {
+  const lines = String(text || "").replace(/\r/g, "").split("\n");
+  if (!lines.join("").trim()) return '<p class="fb-note">The summary is not available yet.</p>';
+  let h = "", list = false, para = [];
+  const flush = () => { if (para.length) { h += "<p>" + para.join(" ") + "</p>"; para = []; } };
+  const endList = () => { if (list) { h += "</ul>"; list = false; } };
+  lines.forEach((raw) => {
+    const s = raw.trim();
+    if (!s) { flush(); endList(); return; }
+    if (s.indexOf("## ") === 0) { flush(); endList(); h += "<h3>" + esc(s.slice(3)) + "</h3>"; return; }
+    if (s.indexOf("- ") === 0) { flush(); if (!list) { h += "<ul>"; list = true; } h += "<li>" + esc(s.slice(2)) + "</li>"; return; }
+    endList(); para.push(esc(s));
+  });
+  flush(); endList();
+  return h;
+}
+
+$("fbBtn").addEventListener("click", fbSignIn);
+$("fbPin").addEventListener("keydown", (e) => { if (e.key === "Enter") $("fbBtn").click(); });
+$("fbName").addEventListener("change", () => {
+  const inst = $("fbName").value === INSTRUCTOR;
+  $("fbPinLabel").textContent = inst ? "Instructor code" : "Last 4 digits of your student ID";
+  $("fbPinHint").hidden = inst;
+  $("fbPin").setAttribute("inputmode", inst ? "text" : "numeric");
+  $("fbPin").value = "";
+});
+$("fbTopic").addEventListener("change", () => fbPreview($("fbTopic").value));
+$("fbSignOut").addEventListener("click", () => { FB.name = ""; FB.pin = ""; $("fbBody").innerHTML = ""; $("fbPin").value = ""; show("stepFbWho"); });
 
 /* ---------- wiring ---------- */
 $("codeBtn").addEventListener("click", async () => { if (await enterCode($("code").value)) show("stepWho"); });
@@ -374,6 +537,8 @@ $("signOut").addEventListener("click", () => { store.del("pbl.auth"); S.me = nul
 
 (async function init() {
   $("demoBanner").hidden = !DEMO;
+  const fbCode = new URLSearchParams(location.search).get("feedback");
+  if (fbCode) { initFeedback(fbCode); return; }
   const urlCode = new URLSearchParams(location.search).get("code");
   const saved = store.get("pbl.auth");
   if (saved && (!urlCode || urlCode.toUpperCase() === saved.code)) {
