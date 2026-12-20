@@ -113,7 +113,13 @@
   .fb-crit .cname { font-weight: 600; font-size: 15px; }
   .fb-crit .cval { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--navy); }
   .fb-crit .cval small { font-family: var(--ui); font-size: 13px; font-weight: 400; color: var(--muted); }
-  .fb-track { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--navy-soft); overflow: hidden; }
+  .fb-bar { grid-column: 1 / -1; display: block; position: relative; padding: 5px 0; }
+  .fb-track { display: block; height: 8px; border-radius: 999px; background: var(--navy-soft); overflow: hidden; }
+  .fb-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff; border-radius: 1px; }
+  .fb-crit .cavg { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+  .fb-avg { margin-left: auto; font-size: 14px; color: var(--muted); }
+  .fb-legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .fb-legend i { display: inline-block; flex: none; width: 2px; height: 16px; background: var(--ink); border-radius: 1px; }
   .fb-track i { display: block; height: 100%; background: var(--navy); border-radius: 999px; }
   .fb-h { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 0 0 10px; }
   .fb-summary h3 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; color: var(--navy); }
@@ -460,12 +466,18 @@ async function fbPreview(topic) {
 }
 
 function renderFeedback(r) {
+  const hasAvg = Array.isArray(r.classMeans);
   const crit = (r.criteria || []).map((c, j) => {
     const v = Number(r.critMeans[j]);
     const ok = isFinite(v) && r.n > 0;
+    const a = hasAvg ? Number(r.classMeans[j]) : NaN;
+    const aok = isFinite(a) && a > 0;
     return `<li><span class="cname">${esc(c)}</span><span class="cval">${ok ? v.toFixed(2) : "-"} <small>/ 5</small></span>` +
-      `<span class="fb-track"><i style="width:${ok ? Math.max(0, Math.min(100, v / 5 * 100)).toFixed(1) : 0}%"></i></span></li>`;
+      `<span class="fb-bar"><span class="fb-track"><i style="width:${ok ? Math.max(0, Math.min(100, v / 5 * 100)).toFixed(1) : 0}%"></i></span>` +
+      (aok ? `<b class="fb-mark" style="left:${Math.max(0, Math.min(100, a / 5 * 100)).toFixed(1)}%"></b>` : "") + `</span>` +
+      (aok ? `<span class="cavg">Class average ${a.toFixed(2)}</span>` : "") + `</li>`;
   }).join("");
+  const classTotal = hasAvg && r.classTrimmed !== "" && r.classTrimmed != null ? Number(r.classTrimmed).toFixed(1) : "";
   const total = r.n > 0 && r.trimmed !== "" && r.trimmed != null ? Number(r.trimmed).toFixed(1) : "-";
   const note = r.n > 0
     ? `Mean of ${r.n} peer reviews` + (r.dropped ? `, with the ${r.dropped / 2} highest and ${r.dropped / 2} lowest totals left out.` : ".")
@@ -478,9 +490,10 @@ function renderFeedback(r) {
     </div>
     <div class="panel fb-gap">
       <h2 class="fb-h">Peer score</h2>
-      <div class="fb-score"><span class="big">${total}</span><span class="of">/ 100</span></div>
+      <div class="fb-score"><span class="big">${total}</span><span class="of">/ 100</span>${classTotal ? `<span class="fb-avg">Class average ${classTotal}</span>` : ""}</div>
       <p class="fb-note">${esc(note)} The instructor's score is not shown here.</p>
       <ul class="fb-crit">${crit}</ul>
+      ${hasAvg ? `<p class="fb-legend"><i></i><span>The mark on each bar is the class average over all ${Number(r.classN) || ""} presentations.</span></p>` : ""}
     </div>
     <div class="panel fb-gap">
       <h2 class="fb-h">Summary of peer comments</h2>
