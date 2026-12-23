@@ -1,6 +1,6 @@
 {
   "_comment": "Auto area (I3). Source of truth for People member cards (grids: ra/grad/intern/postdoc/alumni). Edited by qs-kb Slack /home-member (PI publishes; students submit for PI approval) and the in-page admin publish. Rendered by js/auto-sections.js. I4: only PI-approved member info is published.",
-  "updated": "2026-12-23T01:12:15.212078+00:00",
+  "updated": "2026-12-23T04:24:15.698588+00:00",
   "members": [
     {
       "category": "ra",
@@ -311,6 +311,13 @@
       "role": "Undergrad Intern (Winter 2026)",
       "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: MOCVD growth and process optimization of FeSe and Fe₃Se₄ thin films, with characterization of their magnetotransport properties.",
       "image": "assets/people/eunseo-yang.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Jian Kim",
+      "role": "Undergrad Intern (Winter 2026)",
+      "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: CVD and MOCVD growth of CuCrS₂, FeSe, and Fe₃Se₄ thin films and their low-temperature magnetotransport properties.",
+      "image": "assets/people/jian-kim.webp"
     }
   ]
 }
