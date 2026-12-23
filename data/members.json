@@ -1,6 +1,6 @@
 {
   "_comment": "Auto area (I3). Source of truth for People member cards (grids: ra/grad/intern/postdoc/alumni). Edited by qs-kb Slack /home-member (PI publishes; students submit for PI approval) and the in-page admin publish. Rendered by js/auto-sections.js. I4: only PI-approved member info is published.",
-  "updated": "2026-12-15T15:40:02.065445+00:00",
+  "updated": "2026-12-23T01:07:33.529918+00:00",
   "members": [
     {
       "category": "ra",
@@ -290,6 +290,13 @@
       "name": "Gyuri Kim",
       "role": "Alumni (ex-URP)",
       "nameonly": true
+    },
+    {
+      "category": "intern",
+      "name": "Hongpyeong Lee",
+      "role": "URP (Winter 2026)",
+      "desc": "Chemistry undergraduate, double-majoring in Electrical and Electronic Engineering, joined the URP program in December 2026. Research: low-temperature synthesis of WTe₂ thin films and characterization of their magnetotransport properties.",
+      "image": "assets/people/hongpyeong-lee.webp"
     }
   ]
 }
