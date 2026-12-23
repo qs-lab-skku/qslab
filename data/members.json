@@ -1,6 +1,6 @@
 {
   "_comment": "Auto area (I3). Source of truth for People member cards (grids: ra/grad/intern/postdoc/alumni). Edited by qs-kb Slack /home-member (PI publishes; students submit for PI approval) and the in-page admin publish. Rendered by js/auto-sections.js. I4: only PI-approved member info is published.",
-  "updated": "2026-12-23T01:10:01.973232+00:00",
+  "updated": "2026-12-23T01:12:15.212078+00:00",
   "members": [
     {
       "category": "ra",
@@ -304,6 +304,13 @@
       "role": "URP (Winter 2026)",
       "desc": "Chemical Engineering undergraduate, joined the URP program in December 2026. Research: MOCVD-based synthesis and characterization of R-stacked WS₂/MoS₂ heterostructures, and data- and AI-driven process optimization and analysis automation for 2D semiconductors.",
       "image": "assets/people/solbi-kwon.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Eunseo Yang",
+      "role": "Undergrad Intern (Winter 2026)",
+      "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: MOCVD growth and process optimization of FeSe and Fe₃Se₄ thin films, with characterization of their magnetotransport properties.",
+      "image": "assets/people/eunseo-yang.webp"
     }
   ]
 }
