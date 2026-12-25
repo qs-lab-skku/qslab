@@ -207,6 +207,18 @@
     },
     {
       "category": "alumni",
+      "name": "Gunmo Koo",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Eunpyo Lee",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
       "name": "Hyungjeong Lee",
       "role": "Alumni (ex-Intern)"
     },
@@ -217,17 +229,7 @@
     },
     {
       "category": "alumni",
-      "name": "Gunmo Koo",
-      "role": "Alumni (ex-Intern)"
-    },
-    {
-      "category": "alumni",
       "name": "Sangwon Yun",
-      "role": "Alumni (ex-Intern)"
-    },
-    {
-      "category": "alumni",
-      "name": "Eunpyo Lee",
       "role": "Alumni (ex-Intern)"
     },
     {
