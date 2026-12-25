@@ -6435,14 +6435,20 @@ document.addEventListener('DOMContentLoaded', function () {
 .pub-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .pub-thumb img.pt-tile { object-fit: cover; }
 /* published papers: large figure so TOC labels are readable */
-#pub-list .pub-row:has(> .pub-thumb.pt-lg), #pub-list .pub-row-nolink:has(> .pub-thumb.pt-lg) { grid-template-columns: 48px 300px 1fr; gap: 1rem 1.4rem; }
-.pub-thumb.pt-lg { width: 300px; height: auto; padding: 6px; }
-.pub-thumb.pt-lg img { width: 100%; height: auto; max-height: 290px; }
-.pub-thumb.pt-lg:has(img.pt-tile) { width: 176px; height: 125px; padding: 0; justify-self: center; }
+#pub-list .pub-row:has(> .pub-thumb.pt-lg), #pub-list .pub-row-nolink:has(> .pub-thumb.pt-lg) { grid-template-columns: 48px 240px 1fr; gap: .5rem 1.3rem; padding-top: .8rem; padding-bottom: .8rem; }
+.pub-thumb.pt-lg { width: 240px; height: auto; padding: 4px; }
+.pub-thumb.pt-lg img { width: 100%; height: auto; max-height: 138px; }
+.pub-thumb.pt-lg:has(img.pt-tile) { width: 132px; height: 94px; padding: 0; justify-self: center; }
+/* hover: enlarge the figure in place so its labels are readable */
+@media (hover: hover) and (min-width: 761px) {
+  .pub-thumb.pt-lg:not(:has(img.pt-tile)):hover { overflow: visible; position: relative; z-index: 20; }
+  .pub-thumb.pt-lg:not(:has(img.pt-tile)) img { transition: transform .18s ease; transform-origin: left center; }
+  .pub-thumb.pt-lg:not(:has(img.pt-tile)):hover img { transform: scale(2.3); background: #fff; box-shadow: 0 3px 14px rgba(15,23,42,.28); transition-delay: .12s; }
+}
 .pub-thumb.pt-lg img.pt-tile { height: 100%; }
 @media (max-width: 1024px) {
-  #pub-list .pub-row:has(> .pub-thumb.pt-lg), #pub-list .pub-row-nolink:has(> .pub-thumb.pt-lg) { grid-template-columns: 40px 230px 1fr; }
-  .pub-thumb.pt-lg { width: 230px; }
+  #pub-list .pub-row:has(> .pub-thumb.pt-lg), #pub-list .pub-row-nolink:has(> .pub-thumb.pt-lg) { grid-template-columns: 40px 200px 1fr; }
+  .pub-thumb.pt-lg { width: 200px; }
 }
 body.admin-on .pub-thumb { cursor: pointer; outline: 1.5px dashed var(--blue2); outline-offset: 2px; }
 #pub-toc-batch {
@@ -6471,6 +6477,7 @@ body.admin-on #pub-toc-batch { display: inline-flex; }
   /* phones: figure above the text, full column width */
   #pub-list .pub-row:has(> .pub-thumb.pt-lg), #pub-list .pub-row-nolink:has(> .pub-thumb.pt-lg) { grid-template-columns: 34px 1fr; gap: .7rem .8rem; }
   .pub-thumb.pt-lg { width: 100%; max-width: 340px; }
+  .pub-thumb.pt-lg img { max-height: 200px; }
   .pub-thumb.pt-lg:has(img.pt-tile) { width: 132px; height: 94px; justify-self: start; }
   .pub-thumb.pt-lg ~ div:not(.pub-edit-btns) { grid-column: 2; }
 }
