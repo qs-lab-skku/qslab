@@ -1,6 +1,6 @@
 {
   "_comment": "Auto area (I3). Source of truth for People member cards (grids: ra/grad/intern/postdoc/alumni). Edited by qs-kb Slack /home-member (PI publishes; students submit for PI approval) and the in-page admin publish. Rendered by js/auto-sections.js. I4: only PI-approved member info is published.",
-  "updated": "2026-12-23T04:24:15.698588+00:00",
+  "updated": "2026-12-25",
   "members": [
     {
       "category": "ra",
@@ -81,13 +81,6 @@
     },
     {
       "category": "intern",
-      "name": "Minseok Kim",
-      "role": "Intern (Mar 2026)",
-      "desc": "Undergraduate intern since March 2026. Research: quantum transport in 2D ferroelectric devices and low-power circuit design.",
-      "image": "assets/people/minseok-kim.jpg"
-    },
-    {
-      "category": "intern",
       "name": "Minseo Kim",
       "role": "Intern (Apr 2026)",
       "desc": "Energy undergraduate, intern since April 2026. Research: CVD synthesis of 2D heterostructures for low-power, high-performance computing.",
@@ -115,6 +108,60 @@
       "image": "assets/people/yunseo-yang.jpg"
     },
     {
+      "category": "intern",
+      "name": "HeeJae Ryu",
+      "role": "Undergrad Intern (Fall 2026)",
+      "desc": "Undergraduate intern since September 2026. Research: growth and characterization of 2D layered materials and van der Waals heterostructures for energy and electronic applications.",
+      "image": "assets/people/heejae-ryu.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Mina Nam",
+      "role": "Undergrad Intern (Fall 2026)",
+      "desc": "Energy Science undergraduate, intern since September 2026. Research: synthesis of high-k dielectrics and 2D ferroelectric materials for ferroelectric memory applications.",
+      "image": "assets/people/mina-nam.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Yoonseo Jung",
+      "role": "Undergrad Intern (Fall 2026)",
+      "desc": "Materials Science and Engineering undergraduate, intern since October 2026. Research: quantum phase transitions in 2D transistors and low-power computing technologies with ferroelectric materials leveraging novel quantum phenomena.",
+      "image": "assets/people/yoonseo-jung.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Jinwon Gu",
+      "role": "Undergrad Intern (Fall 2026)"
+    },
+    {
+      "category": "intern",
+      "name": "Hongpyeong Lee",
+      "role": "URP (Winter 2026)",
+      "desc": "Chemistry undergraduate, double-majoring in Electrical and Electronic Engineering, joined the URP program in December 2026. Research: low-temperature synthesis of WTe₂ thin films and characterization of their magnetotransport properties.",
+      "image": "assets/people/hongpyeong-lee.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Solbi Kwon",
+      "role": "URP (Winter 2026)",
+      "desc": "Chemical Engineering undergraduate, joined the URP program in December 2026. Research: MOCVD-based synthesis and characterization of R-stacked WS₂/MoS₂ heterostructures, and data- and AI-driven process optimization and analysis automation for 2D semiconductors.",
+      "image": "assets/people/solbi-kwon.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Eunseo Yang",
+      "role": "Undergrad Intern (Winter 2026)",
+      "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: MOCVD growth and process optimization of FeSe and Fe₃Se₄ thin films, with characterization of their magnetotransport properties.",
+      "image": "assets/people/eunseo-yang.webp"
+    },
+    {
+      "category": "intern",
+      "name": "Jian Kim",
+      "role": "Undergrad Intern (Winter 2026)",
+      "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: CVD and MOCVD growth of CuCrS₂, FeSe, and Fe₃Se₄ thin films and their low-temperature magnetotransport properties.",
+      "image": "assets/people/jian-kim.webp"
+    },
+    {
       "category": "alumni",
       "name": "Dr. Nasir Ali",
       "role": "Alumni (ex-Postdoc) · 2025–2026",
@@ -124,7 +171,68 @@
     {
       "category": "alumni",
       "name": "Dr. Chengyun Hong",
-      "role": "2024-2025",
+      "role": "Alumni (ex-Postdoc) · 2024–2025",
+      "initials": "CH"
+    },
+    {
+      "category": "alumni",
+      "name": "Hyemyeong Lee",
+      "role": "Alumni (ex-Intern)",
+      "desc": "Currently at SK hynix"
+    },
+    {
+      "category": "alumni",
+      "name": "Seohee Park",
+      "role": "Alumni (ex-Intern)",
+      "image": "assets/people/seohee-park.jpg"
+    },
+    {
+      "category": "alumni",
+      "name": "Taeyoung Jeon",
+      "role": "Alumni (ex-Intern)",
+      "image": "assets/people/taeyoung-jeon.jpg"
+    },
+    {
+      "category": "alumni",
+      "name": "Minseok Kim",
+      "role": "Alumni (ex-Intern)",
+      "desc": "Undergraduate intern, Mar–Dec 2026.",
+      "image": "assets/people/minseok-kim.jpg"
+    },
+    {
+      "category": "alumni",
+      "name": "Seonwoo Yoon",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Hyungjeong Lee",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Yunyeong Kim",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Gunmo Koo",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Sangwon Yun",
+      "role": "Alumni (ex-Intern)",
+      "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Eunpyo Lee",
+      "role": "Alumni (ex-Intern)",
       "nameonly": true
     },
     {
@@ -168,50 +276,6 @@
       "name": "Jaeho Kang",
       "role": "Alumni (ex-URP)",
       "nameonly": true
-    },
-    {
-      "category": "alumni",
-      "name": "Seohee Park",
-      "role": "Alumni (ex-Intern)",
-      "image": "assets/people/seohee-park.jpg"
-    },
-    {
-      "category": "alumni",
-      "name": "Taeyoung Jeon",
-      "role": "Alumni (ex-Intern)",
-      "image": "assets/people/taeyoung-jeon.jpg"
-    },
-    {
-      "category": "alumni",
-      "name": "Seonwoo Yoon",
-      "role": "Alumni (ex-Intern)",
-      "nameonly": true
-    },
-    {
-      "category": "intern",
-      "name": "HeeJae Ryu",
-      "role": "Undergrad Intern (Fall 2026)",
-      "desc": "Undergraduate intern since September 2026. Research: growth and characterization of 2D layered materials and van der Waals heterostructures for energy and electronic applications.",
-      "image": "assets/people/heejae-ryu.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Mina Nam",
-      "role": "Undergrad Intern (Fall 2026)",
-      "desc": "Energy Science undergraduate, intern since September 2026. Research: synthesis of high-k dielectrics and 2D ferroelectric materials for ferroelectric memory applications.",
-      "image": "assets/people/mina-nam.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Yoonseo Jung",
-      "role": "Undergrad Intern (Fall 2026)",
-      "desc": "Materials Science and Engineering undergraduate, intern since October 2026. Research: quantum phase transitions in 2D transistors and low-power computing technologies with ferroelectric materials leveraging novel quantum phenomena.",
-      "image": "assets/people/yoonseo-jung.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Jinwon Gu",
-      "role": "Undergrad Intern (Fall 2026)"
     },
     {
       "category": "alumni",
@@ -290,34 +354,6 @@
       "name": "Gyuri Kim",
       "role": "Alumni (ex-URP)",
       "nameonly": true
-    },
-    {
-      "category": "intern",
-      "name": "Hongpyeong Lee",
-      "role": "URP (Winter 2026)",
-      "desc": "Chemistry undergraduate, double-majoring in Electrical and Electronic Engineering, joined the URP program in December 2026. Research: low-temperature synthesis of WTe₂ thin films and characterization of their magnetotransport properties.",
-      "image": "assets/people/hongpyeong-lee.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Solbi Kwon",
-      "role": "URP (Winter 2026)",
-      "desc": "Chemical Engineering undergraduate, joined the URP program in December 2026. Research: MOCVD-based synthesis and characterization of R-stacked WS₂/MoS₂ heterostructures, and data- and AI-driven process optimization and analysis automation for 2D semiconductors.",
-      "image": "assets/people/solbi-kwon.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Eunseo Yang",
-      "role": "Undergrad Intern (Winter 2026)",
-      "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: MOCVD growth and process optimization of FeSe and Fe₃Se₄ thin films, with characterization of their magnetotransport properties.",
-      "image": "assets/people/eunseo-yang.webp"
-    },
-    {
-      "category": "intern",
-      "name": "Jian Kim",
-      "role": "Undergrad Intern (Winter 2026)",
-      "desc": "Chemical Engineering undergraduate, intern since December 2026. Research: CVD and MOCVD growth of CuCrS₂, FeSe, and Fe₃Se₄ thin films and their low-temperature magnetotransport properties.",
-      "image": "assets/people/jian-kim.webp"
     }
   ]
 }
