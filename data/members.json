@@ -176,30 +176,6 @@
     },
     {
       "category": "alumni",
-      "name": "Hyemyeong Lee",
-      "role": "Alumni (ex-Intern)",
-      "nameonly": true
-    },
-    {
-      "category": "alumni",
-      "name": "Seohee Park",
-      "role": "Alumni (ex-Intern)",
-      "nameonly": true
-    },
-    {
-      "category": "alumni",
-      "name": "Taeyoung Jeon",
-      "role": "Alumni (ex-Intern)",
-      "nameonly": true
-    },
-    {
-      "category": "alumni",
-      "name": "Minseok Kim",
-      "role": "Alumni (ex-Intern)",
-      "nameonly": true
-    },
-    {
-      "category": "alumni",
       "name": "Seonwoo Yoon",
       "role": "Alumni (ex-Intern)",
       "nameonly": true
@@ -215,6 +191,31 @@
       "name": "Eunpyo Lee",
       "role": "Alumni (ex-Intern)",
       "nameonly": true
+    },
+    {
+      "category": "alumni",
+      "name": "Hyemyeong Lee",
+      "role": "Alumni (ex-Intern)",
+      "desc": "Currently at SK hynix"
+    },
+    {
+      "category": "alumni",
+      "name": "Seohee Park",
+      "role": "Alumni (ex-Intern)",
+      "image": "assets/people/seohee-park.jpg"
+    },
+    {
+      "category": "alumni",
+      "name": "Taeyoung Jeon",
+      "role": "Alumni (ex-Intern)",
+      "image": "assets/people/taeyoung-jeon.jpg"
+    },
+    {
+      "category": "alumni",
+      "name": "Minseok Kim",
+      "role": "Alumni (ex-Intern)",
+      "desc": "Undergraduate intern, Mar–Dec 2026.",
+      "image": "assets/people/minseok-kim.jpg"
     },
     {
       "category": "alumni",
