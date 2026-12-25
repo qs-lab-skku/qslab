@@ -195,25 +195,50 @@
          not data-adm-type — content.json strips admin attrs on publish. */
       g.querySelectorAll('.mcard:not(.mcard-hiring)').forEach(function (el) { el.remove(); });
       g.querySelectorAll('.alumni-urp').forEach(function (el) { el.remove(); });
+      g.querySelectorAll('.alumni-sub').forEach(function (el) { el.remove(); });
       var frag = document.createDocumentFragment();
-      var urp = [];
-      byCat[c].forEach(function (m) {
-        if (c === 'alumni' && (/\bURP\b/.test(m.role || '') || (m.nameonly && /\bIntern\b/.test(m.role || '')))) { urp.push(m); return; }
-        frag.appendChild(buildMember(m));
-      });
-      if (urp.length) {
-        /* former undergraduate researchers (URP + name-only ex-interns): names only, one line (still .mcard so admin serialize keeps them) */
-        var line = document.createElement('div');
-        line.className = 'alumni-urp';
-        var lb = document.createElement('span');
-        lb.className = 'alumni-urp-label'; lb.textContent = 'Former undergraduate researchers';
-        line.appendChild(lb);
-        urp.forEach(function (m) {
-          var el = buildMember(m);
-          el.classList.add('mcard-urp');
-          line.appendChild(el);
+      if (c !== 'alumni') {
+        byCat[c].forEach(function (m) { frag.appendChild(buildMember(m)); });
+      } else {
+        /* Alumni sub-groups. Everything stays a .mcard (also the name-only
+           entries in a names line) so admin serialize round-trips them. */
+        var groups = [
+          { key: 'postdoc', label: 'Former Postdocs', re: /postdoc/i },
+          { key: 'intern', label: 'Former Undergraduate Interns', re: /\bintern\b/i },
+          { key: 'urp', label: 'Former Undergraduate Research Program (URP)', re: /\bURP\b/ },
+          { key: 'other', label: '', re: /[\s\S]*/ }
+        ];
+        var buckets = {};
+        groups.forEach(function (gr) { buckets[gr.key] = []; });
+        byCat[c].forEach(function (m) {
+          for (var i = 0; i < groups.length; i++) {
+            if (groups[i].re.test(m.role || '')) { buckets[groups[i].key].push(m); return; }
+          }
         });
-        frag.appendChild(line);
+        groups.forEach(function (gr) {
+          var list = buckets[gr.key];
+          if (!list.length) return;
+          if (gr.label) {
+            var sub = document.createElement('div');
+            sub.className = 'alumni-sub'; sub.textContent = gr.label;
+            frag.appendChild(sub);
+          }
+          var names = [];
+          list.forEach(function (m) {
+            if (m.nameonly && gr.key !== 'postdoc') { names.push(m); return; }
+            frag.appendChild(buildMember(m));
+          });
+          if (names.length) {
+            var line = document.createElement('div');
+            line.className = 'alumni-urp';
+            names.forEach(function (m) {
+              var el = buildMember(m);
+              el.classList.add('mcard-urp');
+              line.appendChild(el);
+            });
+            frag.appendChild(line);
+          }
+        });
       }
       g.appendChild(frag);
       g.setAttribute('data-auto-rendered', '1');

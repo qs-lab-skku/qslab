@@ -1007,6 +1007,8 @@ body.admin-on .mcard[data-alumni="1"] .mc-hire { display: none; }
 /* Name-only alumni cards (no photo): compact, centered tile */
 .mcard-nameonly { display: flex; flex-direction: column; justify-content: center; min-height: 92px; align-self: start; }
 .mcard-nameonly .mcard-name { margin-bottom: .25rem; }
+.alumni-sub { grid-column: 1 / -1; font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); padding-top: .9rem; margin-bottom: -.3rem; }
+.alumni-sub:first-child { padding-top: 0; }
 .alumni-urp { grid-column: 1 / -1; padding: .6rem 0 .2rem; font-size: .9rem; line-height: 1.9; color: var(--ink2); }
 .alumni-urp-label { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-right: .7rem; }
 .alumni-urp .mcard.mcard-urp { display: inline-block; white-space: nowrap; border: 0; padding: 0; margin: 0; background: none; box-shadow: none; min-height: 0; border-radius: 0; transform: none; }
@@ -2031,10 +2033,6 @@ footer .ft-left::before { content: ''; display: block; width: 262px; height: 62p
       </div>
       <div class="mg-label" id="alumni-card-label" style="margin-top:var(--s3)">Alumni</div>
       <div class="mgrid" id="grid-alumni" data-auto="members" style="margin-bottom:var(--s2)"><div class="mcard" data-adm-card data-adm-type="member" data-alumni="1"><div class="mcard-img-wrap"><img src="assets/people/nasir-ali.png" alt="Dr. Nasir Ali"></div><div class="mcard-name">Dr. Nasir Ali</div><div class="mcard-role">Alumni (ex-Postdoc) · 2020–2025</div><div class="mcard-desc">Received B.Sc./M.Sc. from Aligarh Muslim University and Ph.D. in Physics from Jawaharlal Nehru University (2020). Postdoc at SAINT, SKKU (2020–2025). Research focused on quantum phase metal-insulator transitions, metallic transport, and critical phenomena in 2D materials via semimetal and 2D metallic contacts.</div></div><div class="mcard mcard-nameonly" data-adm-card data-adm-type="member" data-alumni="1"><div class="mcard-name">Chengyun Hong</div><div class="mcard-role">Alumni (ex-Ph.D.) · → Postdoc, POSTECH MSE</div></div></div>
-      <div style="margin-top:var(--s3)">
-        <strong style="font-size:.84rem;color:var(--ink)">Alumni — </strong>
-        <span class="alumni-text" id="alumni-text">Hyemyeong Lee · Hyungjeong Lee · Yunyeong Kim · Gunmo Koo · Sangwon Yun · Eunpyo Lee</span>
-      </div>
     </div>
     <div style="height:var(--s4)"></div>
   </div>
