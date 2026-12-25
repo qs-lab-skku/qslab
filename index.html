@@ -1257,6 +1257,16 @@ body.admin-on .news-edit-btns { display: flex; }
 @media (max-width: 360px) {
   .mgrid { grid-template-columns: repeat(2, 1fr); }
 }
+/* Alumni: compact cards (names-line entries .mcard-urp keep their inline style) */
+#grid-alumni { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .75rem; }
+#grid-alumni .mcard:not(.mcard-urp) { padding: .7rem; }
+#grid-alumni .mcard:not(.mcard-urp) .mcard-img-wrap { margin-bottom: .55rem; }
+#grid-alumni .mcard:not(.mcard-urp) .mcard-name { font-size: .8rem; }
+#grid-alumni .mcard:not(.mcard-urp) .mcard-role { font-size: .6rem; margin-bottom: .3rem; }
+#grid-alumni .mcard:not(.mcard-urp) .mcard-desc { font-size: .7rem; line-height: 1.5; }
+#grid-alumni .mcard-ph { font-size: 1.4rem; }
+@media (max-width: 768px) { #grid-alumni { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 360px) { #grid-alumni { grid-template-columns: repeat(2, 1fr); } }
 /* ===== Layout consistency — uniform horizontal gutter across sections ===== */
 :root { --gx: clamp(1.25rem, 3.5vw, 3rem); }
 .pbanner, .nh-lib, .section, .news-hl-section, .rmission, .eq-sec { padding-left: var(--gx); padding-right: var(--gx); }
