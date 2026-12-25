@@ -178,26 +178,25 @@
       "category": "alumni",
       "name": "Hyemyeong Lee",
       "role": "Alumni (ex-Intern)",
-      "desc": "Currently at SK hynix"
+      "nameonly": true
     },
     {
       "category": "alumni",
       "name": "Seohee Park",
       "role": "Alumni (ex-Intern)",
-      "image": "assets/people/seohee-park.jpg"
+      "nameonly": true
     },
     {
       "category": "alumni",
       "name": "Taeyoung Jeon",
       "role": "Alumni (ex-Intern)",
-      "image": "assets/people/taeyoung-jeon.jpg"
+      "nameonly": true
     },
     {
       "category": "alumni",
       "name": "Minseok Kim",
       "role": "Alumni (ex-Intern)",
-      "desc": "Undergraduate intern, Mar–Dec 2026.",
-      "image": "assets/people/minseok-kim.jpg"
+      "nameonly": true
     },
     {
       "category": "alumni",
